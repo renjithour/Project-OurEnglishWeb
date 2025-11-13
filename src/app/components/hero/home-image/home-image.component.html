@@ -1,0 +1,43 @@
+<!-- Home Image Section -->
+<section class="bg-white -mt-4 sm:-mt-6">
+  <div class="w-full">
+    <div class="flex justify-center px-2 sm:px-4 lg:px-6">
+      <div class="w-full relative max-w-6xl">
+        <!-- Mobile Image -->
+        <img
+          src="app/assets/images/mobile_home.png"
+          alt="Home Interface"
+          class="w-full h-auto lg:hidden"
+        />
+        <!-- Desktop Image -->
+        <img
+          src="app/assets/images/home.png"
+          alt="Home Interface"
+          class="w-full h-auto hidden lg:block"
+        />
+        <!-- Built in USA Badge -->
+        <div
+          class="absolute top-3 sm:top-4 left-3 sm:left-4 bg-black bg-opacity-20 text-white text-opacity-70 px-3 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-medium backdrop-blur-md border border-white border-opacity-30"
+          style="text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5)"
+        >
+          Built in USA
+        </div>
+        <!-- Buttons positioned inside image -->
+        <div
+          class="absolute bottom-3 sm:bottom-4 left-1/2 sm:left-3 lg:left-4 transform -translate-x-1/2 sm:translate-x-0 hidden lg:flex flex-row gap-1.5 sm:gap-2"
+        >
+          <button
+            class="bg-black text-white px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-full text-xs sm:text-sm hover:bg-gray-800 transition-colors whitespace-nowrap min-w-[100px] sm:min-w-[120px] lg:min-w-[140px] text-center font-medium"
+          >
+            Start Learning Now
+          </button>
+          <button
+            class="bg-white text-black px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-full text-xs sm:text-sm hover:bg-gray-100 transition-colors shadow-lg whitespace-nowrap min-w-[100px] sm:min-w-[120px] lg:min-w-[140px] text-center font-medium border border-gray-200"
+          >
+            Explore Our Platform
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+/* Why Choose Component Styles */
+
+/* Card hover effects */
+.feature-card {
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Badge styling */
+.education-badge {
+  background: linear-gradient(135deg, #f3e8ff 0%, #e879f9 100%);
+}
+
+/* Mobile-first responsive design - 2 cards per row, third card hidden */
+@media (max-width: 640px) {
+  .why-choose-section {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .feature-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .feature-card {
+    height: auto;
+    min-height: 140px;
+    padding: 0.75rem;
+  }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 480px) {
+  .feature-cards-grid {
+    gap: 0.5rem;
+  }
+
+  .feature-card {
+    min-height: 120px;
+    padding: 0.5rem;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .feature-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    height: 160px;
+  }
+}
+
+/* Desktop adjustments */
+@media (min-width: 1025px) {
+  .feature-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    height: 160px;
+  }
+}
+
+/* Icon hover effects */
+.feature-icon {
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.1);
+}

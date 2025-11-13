@@ -1,0 +1,131 @@
+/* Journey Component Styles */
+
+/* Main card styling */
+.journey-card {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.journey-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.3);
+}
+
+/* Logo pulse animation */
+.logo-container {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Badge glass effect */
+.glass-badge {
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Input styling */
+.email-input {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.email-input:focus {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Send button hover effect */
+.send-button {
+  transition: all 0.3s ease;
+}
+
+.send-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Teacher image hover effect */
+.teacher-image {
+  transition: all 0.3s ease;
+  filter: brightness(0.9);
+}
+
+.teacher-image:hover {
+  filter: brightness(1);
+  transform: scale(1.05);
+}
+
+/* Airplane floating animation */
+.airplane {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(5deg);
+  }
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+  .journey-card {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .teacher-image {
+    width: 3.5rem;
+    height: 4.5rem;
+  }
+
+  .glass-badge {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .journey-card {
+    padding: 2rem;
+    max-width: 28rem;
+  }
+}
+
+/* Desktop fallback */
+@media (min-width: 1025px) {
+  .mobile-card {
+    display: none;
+  }
+
+  .desktop-image {
+    display: block;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mobile-card {
+    display: block;
+  }
+
+  .desktop-image {
+    display: none;
+  }
+}

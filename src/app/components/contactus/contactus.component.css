@@ -1,0 +1,227 @@
+/* Add custom styles for the Contact Us component here if needed */
+
+/* Global responsive utilities */
+.responsive-container {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Prevent horizontal scrolling issues */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Enhanced responsive styles for better mobile experience */
+
+/* Hero section improvements */
+.hero-section {
+  background-size: cover;
+  background-position: center;
+  min-height: 60vh;
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    min-height: 50vh;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  
+  /* Ensure proper text scaling on small screens */
+  .contact-hero-text {
+    font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+    line-height: 1.2;
+  }
+  
+  /* Improve button spacing on mobile */
+  .contact-buttons {
+    gap: 0.75rem;
+  }
+  
+  /* Better form spacing */
+  .contact-form {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+  
+  /* Optimize social media grid for mobile */
+  .social-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+  
+  /* Ensure proper image scaling */
+  .responsive-image {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Better spacing for mobile cards */
+  .mobile-card {
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+  
+  /* Improve text readability on mobile */
+  .mobile-text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  
+  /* Better mobile navigation */
+  .mobile-nav {
+    padding: 0.5rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 768px) {
+  /* Tablet optimizations */
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .hero-section {
+    min-height: 65vh;
+  }
+  
+  /* Better tablet layout for contact form */
+  .contact-form-tablet {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Desktop small optimizations */
+  .social-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .hero-section {
+    min-height: 70vh;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  /* Large tablet / small desktop */
+  .social-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Large desktop */
+  .social-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero-section {
+    min-height: 80vh;
+  }
+  
+  .mobile-landscape-adjust {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .hero-background {
+    background-size: cover;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .transition {
+    transition: none !important;
+  }
+  
+  .hover\:scale-105:hover {
+    transform: none !important;
+  }
+  
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .bg-opacity-90 {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+  }
+  
+  .text-white {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* Dark mode support if needed */
+@media (prefers-color-scheme: dark) {
+  .dark-mode-bg {
+    background-color: #1f2937;
+  }
+  
+  .dark-mode-text {
+    color: #f9fafb;
+  }
+}
+
+/* Focus improvements for keyboard navigation */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Ensure proper touch targets for mobile */
+@media (max-width: 768px) {
+  button, 
+  a, 
+  input, 
+  textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Better mobile button styling */
+  .mobile-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+/* Container query support (if needed) */
+@container (max-width: 640px) {
+  .container-responsive {
+    padding: 0.5rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-block {
+    display: block !important;
+  }
+}

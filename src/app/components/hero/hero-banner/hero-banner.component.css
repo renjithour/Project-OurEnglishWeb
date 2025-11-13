@@ -1,0 +1,29 @@
+/* Hero Banner Component Styles */
+
+/* Custom responsive text scaling */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-title {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+}
+
+/* Smooth transitions for responsive images */
+img {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Ensure proper spacing on mobile */
+@media (max-width: 768px) {
+  .hero-banner-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}

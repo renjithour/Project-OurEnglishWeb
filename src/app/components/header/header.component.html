@@ -1,0 +1,662 @@
+<header
+  class="flex justify-between items-center px-3 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4 bg-white w-full relative z-40"
+>
+  <!-- Logo -->
+  <div class="flex items-center flex-shrink-0">
+    <img
+      src="app/assets/images/logo.png"
+      alt="Logo"
+      class="h-6 w-6 sm:h-8 sm:w-8 md:h-10 md:w-10 rounded-full cursor-pointer"
+      routerLink="/"
+    />
+  </div>
+
+  <!-- Mobile Menu Toggle (Hamburger) -->
+  <button
+    class="md:hidden flex flex-col justify-center items-center w-6 h-6 space-y-1 focus:outline-none"
+    id="mobile-menu-toggle"
+    (click)="toggleMobileMenu()"
+  >
+    <span
+      class="block w-5 h-0.5 bg-gray-800 transition-transform duration-300"
+      [class.rotate-45]="isMobileMenuOpen()"
+      [class.translate-y-1.5]="isMobileMenuOpen()"
+      id="line1"
+    ></span>
+    <span
+      class="block w-5 h-0.5 bg-gray-800 transition-opacity duration-300"
+      [class.opacity-0]="isMobileMenuOpen()"
+      id="line2"
+    ></span>
+    <span
+      class="block w-5 h-0.5 bg-gray-800 transition-transform duration-300"
+      [class.-rotate-45]="isMobileMenuOpen()"
+      [class.-translate-y-1.5]="isMobileMenuOpen()"
+      id="line3"
+    ></span>
+  </button>
+
+  <!-- Desktop Navigation - Hidden on mobile/tablet, visible on desktop -->
+  <div
+    class="hidden md:flex flex-1 justify-center fixed top-4 left-1/2 transform -translate-x-1/2 z-50"
+  >
+    <nav
+      class="flex items-center justify-center space-x-1 lg:space-x-2 bg-gray-50 px-2 md:px-3 lg:px-4 py-1 md:py-1.5 lg:py-2 rounded-full text-xs md:text-sm lg:text-sm font-medium text-gray-800 shadow-lg border border-gray-200 backdrop-blur-sm"
+      style="max-width: 700px"
+    >
+      <a
+        routerLink="/education"
+        routerLinkActive="active"
+        class="relative px-2 md:px-2.5 lg:px-3 py-1 md:py-1.5 rounded-lg transition-all duration-300 hover:bg-white hover:shadow-md group"
+      >
+        <span class="relative z-10 text-xs md:text-sm nav-education">
+          Education</span
+        >
+        <div
+          class="absolute inset-0 bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
+        ></div>
+      </a>
+      <a
+        href="#"
+        class="relative px-2 md:px-2.5 lg:px-3 py-1 md:py-1.5 rounded-lg transition-all duration-300 hover:bg-white hover:shadow-md group"
+      >
+        <span class="relative z-10 text-xs md:text-sm nav-games"> Games</span>
+        <div
+          class="absolute inset-0 bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
+        ></div>
+      </a>
+      <a
+        routerLink="/ai"
+        routerLinkActive="active"
+        class="relative px-2 md:px-2.5 lg:px-3 py-1 md:py-1.5 rounded-lg transition-all duration-300 hover:bg-white hover:shadow-md group"
+      >
+        <span class="relative z-10 text-xs md:text-sm nav-ai">AI</span>
+        <div
+          class="absolute inset-0 bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
+        ></div>
+      </a>
+      <a
+        href="#"
+        class="relative px-2 md:px-2.5 lg:px-3 py-1 md:py-1.5 rounded-lg transition-all duration-300 hover:bg-white hover:shadow-md group"
+      >
+        <span class="relative z-10 text-xs md:text-sm nav-communities">
+          Communities</span
+        >
+        <div
+          class="absolute inset-0 bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
+        ></div>
+      </a>
+      <a
+        href="#"
+        class="relative px-2 md:px-2.5 lg:px-3 py-1 md:py-1.5 rounded-lg transition-all duration-300 hover:bg-white hover:shadow-md group"
+      >
+        <span class="relative z-10 text-xs md:text-sm nav-blog"> Blog</span>
+        <div
+          class="absolute inset-0 bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
+        ></div>
+      </a>
+      <a
+        routerLink="/about"
+        routerLinkActive="active"
+        class="relative px-2 md:px-2.5 lg:px-3 py-1 md:py-1.5 rounded-lg transition-all duration-300 hover:bg-white hover:shadow-md group"
+      >
+        <span class="relative z-10 text-xs md:text-sm nav-about"> About</span>
+        <div
+          class="absolute inset-0 bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
+        ></div>
+      </a>
+      <a
+        routerLink="/contactus"
+        routerLinkActive="active"
+        class="relative px-2 md:px-2.5 lg:px-3 py-1 md:py-1.5 rounded-lg transition-all duration-300 hover:bg-white hover:shadow-md group cursor-pointer"
+        tabindex="0"
+      >
+        <span class="relative z-10 text-xs md:text-sm nav-help">
+          Help & Support</span
+        >
+        <div
+          class="absolute inset-0 bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
+        ></div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu - Hidden by default -->
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 bg-white z-50 transform transition-transform duration-300 md:hidden"
+    [class.translate-x-0]="isMobileMenuOpen()"
+    [class.translate-x-full]="!isMobileMenuOpen()"
+  >
+    <div class="flex flex-col h-full">
+      <!-- Mobile Header -->
+      <div
+        class="flex justify-between items-center px-4 py-4 border-b border-gray-200"
+      >
+        <img
+          src="app/assets/images/logo.png"
+          alt="Logo"
+          class="h-8 w-8 rounded-full cursor-pointer"
+          routerLink="/"
+          (click)="closeMobileMenu()"
+        />
+        <button
+          (click)="toggleMobileMenu()"
+          class="p-2 rounded-full hover:bg-gray-100"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Links -->
+      <nav class="flex-1 px-4 py-6 space-y-4">
+        <a
+          routerLink="/education"
+          routerLinkActive="active"
+          class="block px-4 py-3 text-lg font-normal text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+          (click)="closeMobileMenu()"
+        >
+          {{ t("education") }}
+        </a>
+        <a
+          href="#"
+          class="block px-4 py-3 text-lg font-normal text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+          (click)="closeMobileMenu()"
+        >
+          {{ t("games") }}
+        </a>
+        <a
+          routerLink="/ai"
+          routerLinkActive="active"
+          class="block px-4 py-3 text-lg font-normal text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+          (click)="closeMobileMenu()"
+        >
+          {{ t("ai") }}
+        </a>
+        <a
+          href="#"
+          class="block px-4 py-3 text-lg font-normal text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+          (click)="closeMobileMenu()"
+        >
+          {{ t("communities") }}
+        </a>
+        <a
+          href="#"
+          class="block px-4 py-3 text-lg font-normal text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+          (click)="closeMobileMenu()"
+        >
+          {{ t("blog") }}
+        </a>
+        <a
+          routerLink="/about"
+          routerLinkActive="active"
+          class="block px-4 py-3 text-lg font-normal text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+          (click)="closeMobileMenu()"
+        >
+          {{ t("about") }}
+        </a>
+        <a
+          routerLink="/contactus"
+          routerLinkActive="active"
+          class="block px-4 py-3 text-lg font-normal text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+          (click)="closeMobileMenu()"
+        >
+          {{ t("help") }}
+        </a>
+      </nav>
+
+      <!-- Mobile Actions -->
+      <div class="px-4 py-6 border-t border-gray-200 space-y-4">
+        <!-- Mobile Language Selector -->
+        <div class="flex justify-center">
+          <button
+            (click)="toggleLanguage()"
+            class="flex items-center gap-2 px-4 py-3 text-sm font-normal text-gray-800 bg-gray-100 hover:bg-gray-200 transition-all duration-300 rounded-lg w-full justify-center"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 00.948-1.464C5.649 2.966 5.081 3 4 3H5a7 7 0 1014 0c.192 0 .024 0 0 0h1a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"
+              ></path>
+            </svg>
+            <span class="font-normal">{{ getNextLanguageName() }}</span>
+          </button>
+        </div>
+
+        <!-- Mobile DAX AI Button -->
+        <button
+          (click)="openAIBotFromMobile()"
+          class="w-full flex items-center justify-center gap-2 text-sm font-normal text-white bg-black hover:bg-gray-900 transition-all duration-300 rounded-lg px-4 py-3"
+        >
+          <img
+            src="app/assets/images/chat_img.png"
+            alt="Chat"
+            class="w-5 h-5"
+          />
+          <span class="font-normal">DAX AI</span>
+        </button>
+
+        <!-- Mobile Login Button -->
+        <button
+          (click)="closeMobileMenu()"
+          class="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-normal text-gray-800 bg-gray-100 hover:bg-gray-200 transition-all duration-300 rounded-lg"
+        >
+          <svg
+            class="w-4 h-4 mr-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+            ></path>
+          </svg>
+          <span class="font-normal">{{ t("login") }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Actions -->
+  <div class="hidden md:flex items-center gap-2 lg:gap-4">
+    <!-- RTL Language Selector -->
+    <div class="relative group">
+      <button
+        (click)="toggleLanguage()"
+        id="langBtn"
+        class="flex items-center gap-1 lg:gap-2 px-2 lg:px-3 py-1.5 lg:py-2 text-xs lg:text-sm font-normal text-gray-800 bg-transparent hover:bg-gray-100 transition-all duration-300 border border-transparent hover:border-gray-300 rounded-lg"
+      >
+        <svg
+          class="w-3 h-3 lg:w-4 lg:h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 5a2 2 0 012-2h3.28a1 1 0 00.948-1.464C5.649 2.966 5.081 3 4 3H5a7 7 0 1014 0c.192 0 .024 0 0 0h1a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"
+          ></path>
+        </svg>
+        <span class="font-normal hidden lg:inline">EN</span>
+        <span class="font-normal lg:hidden">EN</span>
+      </button>
+    </div>
+
+    <script>
+      const translations = {
+        en: {
+          education: "Education",
+          games: "Games",
+          ai: "AI",
+          communities: "Communities",
+          blog: "Blog",
+          about: "About",
+          help: "Help & Support",
+          dax: "DAX AI",
+          daxTitle: "DAX AI Assistant",
+          daxChat: "💬 Chat Support",
+          daxChatDesc: "Get instant help",
+          daxLearn: "📚 Learn More",
+          daxLearnDesc: "Explore features",
+          daxSettings: "⚙️ Settings",
+          daxSettingsDesc: "Customize AI",
+          login: "Log in",
+          loginShort: "Log",
+          loginTitle: "Login Options",
+          loginEmail: "📧 Email Login",
+          loginGoogle: "🔐 Google Sign-In",
+          loginApple: "Apple Sign-In",
+          langEn: "English",
+          langAr: "عربي (Arabic)",
+          langFa: "فارسی (Farsi)",
+          langUr: "اردو (Urdu)",
+          dirEn: "(LTR)",
+          dirAr: "(RTL)",
+          dirFa: "(RTL)",
+          dirUr: "(RTL)",
+        },
+        ar: {
+          education: "التعليم",
+          games: "ألعاب",
+          ai: "الذكاء الاصطناعي",
+          communities: "المجتمعات",
+          blog: "مدونة",
+          about: "حول",
+          help: "المساعدة والدعم",
+          dax: "داكس الذكاء الاصطناعي",
+          daxTitle: "مساعد داكس الذكاء الاصطناعي",
+          daxChat: "💬 دعم الدردشة",
+          daxChatDesc: "احصل على مساعدة فورية",
+          daxLearn: "📚 تعرف على المزيد",
+          daxLearnDesc: "استكشف الميزات",
+          daxSettings: "⚙️ الإعدادات",
+          daxSettingsDesc: "تخصيص الذكاء الاصطناعي",
+          login: "تسجيل الدخول",
+          loginShort: "دخول",
+          loginTitle: "خيارات تسجيل الدخول",
+          loginEmail: "📧 تسجيل الدخول بالبريد الإلكتروني",
+          loginGoogle: "🔐 تسجيل الدخول عبر جوجل",
+          loginApple: "تسجيل الدخول عبر أبل",
+          langEn: "English",
+          langAr: "العربية (Arabic)",
+          langFa: "فارسی (Farsi)",
+          langUr: "اردو (Urdu)",
+          dirEn: "(LTR)",
+          dirAr: "(RTL)",
+          dirFa: "(RTL)",
+          dirUr: "(RTL)",
+        },
+        fa: {
+          education: "آموزش",
+          games: "بازی‌ها",
+          ai: "هوش مصنوعی",
+          communities: "جوامع",
+          blog: "وبلاگ",
+          about: "درباره",
+          help: "کمک و پشتیبانی",
+          dax: "DAX هوش مصنوعی",
+          daxTitle: "دستیار DAX هوش مصنوعی",
+          daxChat: "💬 پشتیبانی چت",
+          daxChatDesc: "کمک فوری دریافت کنید",
+          daxLearn: "📚 بیشتر بدانید",
+          daxLearnDesc: "ویژگی‌ها را کاوش کنید",
+          daxSettings: "⚙️ تنظیمات",
+          daxSettingsDesc: "سفارشی کردن هوش مصنوعی",
+          login: "ورود",
+          loginShort: "ورود",
+          loginTitle: "گزینه‌های ورود",
+          loginEmail: "📧 ورود با ایمیل",
+          loginGoogle: "🔐 ورود از طریق گوجل",
+          loginApple: "ورود از طریق اپل",
+          langEn: "English",
+          langAr: "العربية (Arabic)",
+          langFa: "فارسی (Farsi)",
+          langUr: "اردو (Urdu)",
+          dirEn: "(LTR)",
+          dirAr: "(RTL)",
+          dirFa: "(RTL)",
+          dirUr: "(RTL)",
+        },
+        ur: {
+          education: "تعلیم",
+          games: "کھیل",
+          ai: "مصنوعی ذہانت",
+          communities: "برادریاں",
+          blog: "بلاگ",
+          about: "کے بارے میں",
+          help: "مدد اور تعاون",
+          dax: "DAX مصنوعی ذہانت",
+          daxTitle: "DAX مصنوعی ذہانت کے معاون",
+          daxChat: "💬 چیٹ سپورٹ",
+          daxChatDesc: "فوری مدد حاصل کریں",
+          daxLearn: "📚 مزید معلومات",
+          daxLearnDesc: "خصوصیات کی تلاش کریں",
+          daxSettings: "⚙️ ترتیبات",
+          daxSettingsDesc: "مصنوعی ذہانت کو حسب ضرورت بنائیں",
+          login: "لاگ ان",
+          loginShort: "داخل",
+          loginTitle: "لاگ ان کے اختیارات",
+          loginEmail: "📧 ای میل سے لاگ ان",
+          loginGoogle: "🔐 گوجل سے لاگ ان",
+          loginApple: "ایپل سے لاگ ان",
+          langEn: "English",
+          langAr: "العربية (Arabic)",
+          langFa: "فارسی (Farsi)",
+          langUr: "اردو (Urdu)",
+          dirEn: "(LTR)",
+          dirAr: "(RTL)",
+          dirFa: "(RTL)",
+          dirUr: "(RTL)",
+        },
+      };
+
+      function updateAllText(lang) {
+        const t = translations[lang] || translations["en"];
+
+        // Navigation
+        document.querySelector(".nav-education").textContent =
+          " " + t.education;
+        document.querySelector(".nav-games").textContent = " " + t.games;
+        document.querySelector(".nav-ai").textContent = t.ai;
+        document.querySelector(".nav-communities").textContent =
+          " " + t.communities;
+        document.querySelector(".nav-blog").textContent = " " + t.blog;
+        document.querySelector(".nav-about").textContent = " " + t.about;
+        document.querySelector(".nav-help").textContent = " " + t.help;
+
+        // DAX AI Button
+        document.querySelector(".btn-dax-text").textContent = t.dax;
+
+        // DAX AI Menu
+        document.querySelector(".menu-dax-title").textContent = t.daxTitle;
+        document.querySelector(".menu-dax-chat").textContent = t.daxChat;
+        document.querySelector(".menu-dax-chat-desc").textContent =
+          t.daxChatDesc;
+        document.querySelector(".menu-dax-learn").textContent = t.daxLearn;
+        document.querySelector(".menu-dax-learn-desc").textContent =
+          t.daxLearnDesc;
+        document.querySelector(".menu-dax-settings").textContent =
+          t.daxSettings;
+        document.querySelector(".menu-dax-settings-desc").textContent =
+          t.daxSettingsDesc;
+
+        // Login Button
+        document.querySelector(".btn-login-text").textContent = t.login;
+        document.querySelector(".btn-login-text-mobile").textContent =
+          t.loginShort;
+
+        // Login Menu
+        document.querySelector(".menu-login-title").textContent = t.loginTitle;
+        document.querySelector(".menu-login-email").textContent = t.loginEmail;
+        document.querySelector(".menu-login-google").textContent =
+          t.loginGoogle;
+        document.querySelector(".menu-login-apple").textContent = t.loginApple;
+
+        // Language Menu Options
+        document.querySelector(".lang-option-en").textContent = t.langEn;
+        document.querySelector(".lang-option-ar").textContent = t.langAr;
+        document.querySelector(".lang-option-fa").textContent = t.langFa;
+        document.querySelector(".lang-option-ur").textContent = t.langUr;
+
+        // Language Direction Labels
+        document.querySelector(".lang-dir-en").textContent = " " + t.dirEn;
+        document.querySelector(".lang-dir-ar").textContent = " " + t.dirAr;
+        document.querySelector(".lang-dir-fa").textContent = " " + t.dirFa;
+        document.querySelector(".lang-dir-ur").textContent = " " + t.dirUr;
+      }
+
+      function changeLanguage(lang, displayText, mobileText, dir) {
+        // Update HTML attributes
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dir;
+
+        // Update all text content
+        updateAllText(lang);
+
+        // Update button text
+        const langBtn = document.getElementById("langBtn");
+        const desktopSpan = langBtn.querySelector(".hidden.lg\\:inline");
+        const mobileSpan = langBtn.querySelector(".lg\\:hidden");
+
+        if (desktopSpan) desktopSpan.textContent = displayText;
+        if (mobileSpan) mobileSpan.textContent = mobileText;
+
+        // Store preference in localStorage
+        localStorage.setItem("selectedLanguage", lang);
+        localStorage.setItem("selectedLanguageDir", dir);
+      }
+
+      // Initialize language on page load
+      window.addEventListener("DOMContentLoaded", function () {
+        const savedLang = localStorage.getItem("selectedLanguage") || "en";
+
+        const langMap = {
+          en: { display: "English", mobile: "EN", dir: "ltr" },
+          ar: { display: "عربي", mobile: "ع", dir: "rtl" },
+          fa: { display: "فارسی", mobile: "ف", dir: "rtl" },
+          ur: { display: "اردو", mobile: "ا", dir: "rtl" },
+        };
+
+        const langData = langMap[savedLang] || langMap["en"];
+        changeLanguage(
+          savedLang,
+          langData.display,
+          langData.mobile,
+          langData.dir
+        );
+      });
+    </script>
+
+    <!-- DAX AI Button with Profile -->
+    <div class="relative group">
+      <!-- Dax AI Image for both web and mobile -->
+      <img
+        src="app/assets/images/daxAI.png"
+        alt="Dax AI"
+        class="w-auto h-12 cursor-pointer"
+        (click)="openAIBot()"
+      />
+    </div>
+
+    <!-- AI Bot Modal -->
+    <ng-container *ngIf="showAIBot()">
+      <!-- Bottom right positioned modal -->
+      <div class="fixed bottom-4 right-4 z-50">
+        <div class="relative w-40 h-48">
+          <!-- Chat bot card with gradient background -->
+          <div
+            class="bg-gradient-to-b from-purple-400 to-blue-500 rounded-2xl overflow-hidden shadow-xl relative w-full h-full"
+          >
+            <!-- Top control buttons -->
+            <div
+              class="absolute top-2 left-2 right-2 flex justify-between z-20"
+            >
+              <!-- Mute button -->
+              <button
+                class="w-6 h-6 bg-white bg-opacity-30 rounded-full flex items-center justify-center backdrop-blur-sm"
+              >
+                <svg
+                  class="w-3 h-3 text-black"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
+                  />
+                </svg>
+              </button>
+
+              <!-- Close button -->
+              <button
+                (click)="closeAIBot()"
+                class="w-6 h-6 bg-white bg-opacity-30 rounded-full flex items-center justify-center backdrop-blur-sm"
+              >
+                <svg
+                  class="w-3 h-3 text-black"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Person image with better clarity -->
+            <div
+              class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-10"
+            >
+              <img
+                src="app/assets/images/AI_Boat.png"
+                alt="Dax Support Representative"
+                class="w-full h-full object-cover brightness-110 contrast-110"
+                style="
+                  object-position: center center;
+                  filter: saturate(1.1) brightness(1.1) contrast(1.1);
+                "
+              />
+            </div>
+
+            <!-- Bottom section with Dax Support label -->
+            <div class="absolute bottom-0 left-0 right-0 p-2">
+              <div
+                class="bg-black bg-opacity-90 backdrop-blur-sm rounded-full px-3 py-1 text-center"
+              >
+                <span class="text-white font-medium text-xs">Dax Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Login Button -->
+    <div class="relative group">
+      <button
+        class="flex items-center gap-1 px-2 lg:px-3 py-1.5 lg:py-2 text-xs lg:text-sm font-normal text-gray-800 bg-transparent hover:bg-gray-200 transition-all duration-300 border border-transparent hover:border-gray-300 shadow-sm hover:shadow-md rounded-full"
+        style="border-radius: 1000px; padding: 8px 12px"
+      >
+        <span class="font-normal hidden lg:inline btn-login-text">Log in</span>
+        <span class="font-normal lg:hidden btn-login-text-mobile">Log in</span>
+      </button>
+
+      <!-- Login Hover Menu -->
+      <!-- <div
+        class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right group-hover:scale-100 scale-95 z-50 border border-gray-200"
+      >
+        <div class="p-4">
+          <h3 class="text-sm font-bold text-gray-900 mb-3 menu-login-title">
+            Login Options
+          </h3>
+          <a
+            href="/login"
+            class="block px-4 py-3 text-sm text-gray-700 rounded-lg hover:bg-gray-100 transition-colors mb-2 font-medium menu-login-email"
+          >
+            📧 Email Login
+          </a>
+          <a
+            href="#"
+            class="block px-4 py-3 text-sm text-gray-700 rounded-lg hover:bg-gray-100 transition-colors mb-2 font-medium menu-login-google"
+          >
+            🔐 Google Sign-In
+          </a>
+          <a
+            href="#"
+            class="block px-4 py-3 text-sm text-gray-700 rounded-lg hover:bg-gray-100 transition-colors font-medium menu-login-apple"
+          >
+            Apple Sign-In
+          </a>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</header>

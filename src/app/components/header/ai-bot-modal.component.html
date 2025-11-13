@@ -1,0 +1,33 @@
+<!-- AI Chatbot Modal -->
+<div
+  *ngIf="showAIBot"
+  class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40"
+>
+  <div
+    class="bg-white rounded-2xl shadow-2xl w-full max-w-sm mx-auto p-6 relative flex flex-col items-center"
+  >
+    <button
+      (click)="closeAIBot()"
+      class="absolute top-2 right-2 text-gray-400 hover:text-black text-xl"
+    >
+      &times;
+    </button>
+    <img
+      src="app/assets/images/AI_Boat.png"
+      alt="AI Bot"
+      class="w-24 h-24 mb-4"
+    />
+    <h3 class="text-lg font-bold mb-2">DAX AI Chatbot</h3>
+    <div class="w-full flex-1 mb-4">
+      <div class="bg-gray-100 rounded-lg p-3 text-sm text-gray-700 mb-2">
+        Hi! How can I help you today?
+      </div>
+      <!-- Add chat UI here -->
+    </div>
+    <input
+      type="text"
+      class="w-full border rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+      placeholder="Type your message..."
+    />
+  </div>
+</div>
