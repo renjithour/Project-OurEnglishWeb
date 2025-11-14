@@ -1,22 +1,25 @@
 <!-- What You Will Achieve Section - Responsive Images -->
-<section class="py-8 sm:py-12 bg-white">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Desktop Image - Hidden on mobile -->
-    <div class="hidden lg:flex justify-center items-center">
-      <img
-        src="app/assets/images/web_acheive.png"
-        alt="What You Will Achieve - Desktop"
-        class="w-full h-auto object-contain max-w-7xl hover:scale-105 transition-transform duration-300"
-      />
-    </div>
-
-    <!-- Mobile Image - Hidden on desktop -->
-    <div class="lg:hidden flex justify-center items-center">
-      <img
-        src="app/assets/images/mobile_acheive.png"
-        alt="What You Will Achieve - Mobile"
-        class="w-full h-auto object-contain hover:scale-105 transition-transform duration-300"
-      />
+<section class="bg-white -mt-4 sm:-mt-6">
+  <div class="w-full">
+    <div class="flex justify-center px-2 sm:px-4 lg:px-6">
+      <div class="w-full relative px-0">
+        <!-- Mobile Image -->
+        <img
+          src="app/assets/images/mobile_acheive.png"
+          alt="What You Will Achieve - Mobile"
+          class="w-full h-auto lg:hidden object-contain max-w-[900px] hover:scale-105 transition-transform duration-300"
+          style="min-width: 0"
+        />
+        <!-- Desktop Image -->
+        <div class="hidden lg:flex justify-center items-center w-full">
+          <img
+            src="app/assets/images/web_acheive.png"
+            alt="What You Will Achieve - Desktop"
+            class="w-full h-auto object-contain max-w-[1800px] mx-auto"
+            style="min-width: 0;"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </section>
